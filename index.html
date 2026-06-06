@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chip Hoffa | Workshop & Experience Inquiry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --red: #d42b2b;
+    --yellow: #f5c518;
+    --offwhite: #f7f5f0;
+    --gray: #6b6b6b;
+    --lightgray: #e8e6e1;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body {
+    font-family: var(--sans);
+    background: var(--offwhite);
+    color: var(--black);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--red);
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding: 80px 48px 60px;
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadeUp 0.35s ease forwards;
+  }
+  .screen.active { display: flex; flex-direction: column; justify-content: center; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* INTRO */
+  .intro-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+  }
+  .intro-name {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .intro-rule {
+    width: 48px;
+    height: 3px;
+    background: var(--red);
+    margin: 24px 0;
+  }
+  .intro-body {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #333;
+    max-width: 560px;
+    margin-bottom: 16px;
+  }
+  .intro-method {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--black);
+    border-left: 3px solid var(--yellow);
+    padding-left: 20px;
+    margin: 32px 0 40px;
+    max-width: 520px;
+  }
+  .intro-note {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 36px;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* QUESTION */
+  .q-step {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .q-label {
+    font-family: var(--serif);
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .q-hint {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 32px;
+    line-height: 1.55;
+  }
+
+  /* INPUTS */
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--black);
+    padding: 10px 0 12px;
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-bottom-color: var(--red);
+  }
+  textarea {
+    resize: none;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230a0a0a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 24px;
+  }
+  ::placeholder { color: #bbb; font-weight: 300; }
+
+  /* CHECKBOX MULTI-SELECT */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--lightgray);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .option-item:hover { border-color: var(--black); }
+  .option-item.selected {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
+  }
+  .option-key {
+    width: 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .option-item.selected .option-key {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+  .option-label { font-size: 15px; font-weight: 400; }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 16px 32px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--red); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    margin-top: 28px;
+  }
+  .btn-ok:hover { background: var(--red); }
+
+  .btn-back {
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--gray);
+    cursor: pointer;
+    padding: 0;
+    margin-top: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .btn-back:hover { color: var(--black); }
+
+  .btn-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+  /* ERROR */
+  .error-msg {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* RESULT SCREEN */
+  .result-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 80px 48px;
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .result-screen.active { display: block; }
+
+  .result-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .result-heading {
+    font-family: var(--serif);
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .result-rule { width: 48px; height: 3px; background: var(--yellow); margin: 24px 0; }
+
+  .ai-box {
+    background: var(--black);
+    color: var(--white);
+    padding: 36px 40px;
+    margin: 32px 0;
+  }
+  .ai-box-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 16px;
+  }
+  .ai-response {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e8e6e1;
+    white-space: pre-wrap;
+  }
+  .ai-loading {
+    font-size: 14px;
+    color: var(--gray);
+    font-style: italic;
+    padding: 20px 0;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 24px;
+    transition: border-color 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* WATERMARK */
+  .watermark {
+    font-size: 11px;
+    color: var(--lightgray);
+    margin-top: 60px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .screen, .result-screen { padding: 60px 28px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- SCREEN 0: INTRO -->
+<div class="screen active" id="s0">
+  <div class="intro-tag">Workshop & Experience Inquiry</div>
+  <div class="intro-name">Chip<br>Hoffa.</div>
+  <div class="intro-rule"></div>
+  <p class="intro-body">
+    Former BODi (Beachbody) Master Trainer who has certified thousands of fitness instructors across the US, UK, and Canada. SoulCycle instructor. Equinox Strength & Conditioning coach. On-camera talent and program designer for content streamed by millions. 15+ years in the fitness industry — leading workshops, shaping instructors, and building communities that last.
+  </p>
+  <div class="intro-method">
+    Fitness doesn't have a look. It has a feeling. The instructors who last aren't the most technically gifted — they're the ones who make people feel something. Studios are replaceable. Communities are not.
+  </div>
+  <p class="intro-note">
+    This form helps me understand your vision, your community, and what you're looking to build. Even if you're in early stages — submit. I review every inquiry personally and follow up if aligned.
+  </p>
+  <button class="btn-primary" onclick="goTo(1)">Start Inquiry &rarr;</button>
+</div>
+
+<!-- SCREEN 1: SECTION — WHO'S REACHING OUT -->
+<div class="screen" id="s1">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Who's reaching out.</div>
+  <div class="section-sub">Tell me who you are and how to reach you.</div>
+  <button class="btn-primary" onclick="goTo(2)">Continue &rarr;</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <div class="q-step">01 of 16</div>
+  <div class="q-label">Studio / Company / Event Name</div>
+  <input type="text" id="q_studio" placeholder="Type your answer here...">
+  <div class="error-msg" id="e_q_studio">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_studio', 3)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <div class="q-step">02 of 16</div>
+  <div class="q-label">Your full name and title or role</div>
+  <input type="text" id="q_name" placeholder="Type your answer here...">
+  <div class="error-msg" id="e_q_name">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_name', 4)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <div class="q-step">03 of 16</div>
+  <div class="q-label">Email</div>
+  <input type="email" id="q_email" placeholder="name@example.com">
+  <div class="error-msg" id="e_q_email">Please enter a valid email.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="nextEmail(5)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(3)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="s5">
+  <div class="q-step">04 of 16</div>
+  <div class="q-label">Website and/or Instagram handle</div>
+  <div class="q-hint">Share whichever is most relevant — or both.</div>
+  <input type="text" id="q_social" placeholder="Type your answer here...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(6)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(4)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 6: SECTION — EVENT OVERVIEW -->
+<div class="screen" id="s6">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Event overview.</div>
+  <div class="section-sub">Help me understand the vision for your event or community.</div>
+  <button class="btn-primary" onclick="goTo(7)">Continue &rarr;</button>
+</div>
+
+<!-- SCREEN 7 -->
+<div class="screen" id="s7">
+  <div class="q-step">05 of 16</div>
+  <div class="q-label">Name of your event or studio</div>
+  <input type="text" id="q_eventname" placeholder="Type your answer here...">
+  <div class="error-msg" id="e_q_eventname">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_eventname', 8)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(6)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 8 -->
+<div class="screen" id="s8">
+  <div class="q-step">06 of 16</div>
+  <div class="q-label">Brief description of your community or event</div>
+  <div class="q-hint">Share your vision for working together. What are you building?</div>
+  <textarea id="q_description" placeholder="Type your answer here..."></textarea>
+  <div class="error-msg" id="e_q_description">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_description', 9)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(7)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 9 -->
+<div class="screen" id="s9">
+  <div class="q-step">07 of 16</div>
+  <div class="q-label">Who is your audience?</div>
+  <div class="q-hint">For example: cycling instructors, group fitness coaches, studio leadership, general community members, etc.</div>
+  <input type="text" id="q_audience" placeholder="Type your answer here...">
+  <div class="error-msg" id="e_q_audience">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_audience', 10)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(8)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 10 -->
+<div class="screen" id="s10">
+  <div class="q-step">08 of 16</div>
+  <div class="q-label">Expected number of attendees</div>
+  <div class="q-hint">Your best estimate is fine.</div>
+  <input type="text" id="q_attendees" placeholder="Type your answer here...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(11)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(9)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 11: SECTION — LOCATION + TIMING -->
+<div class="screen" id="s11">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Location + timing.</div>
+  <div class="section-sub">Tell me when and where this would happen.</div>
+  <button class="btn-primary" onclick="goTo(12)">Continue &rarr;</button>
+</div>
+
+<!-- SCREEN 12 -->
+<div class="screen" id="s12">
+  <div class="q-step">09 of 16</div>
+  <div class="q-label">City, State / Province, Country</div>
+  <input type="text" id="q_location" placeholder="Type your answer here...">
+  <div class="error-msg" id="e_q_location">This field is required.</div>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="next('q_location', 13)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(11)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 13 -->
+<div class="screen" id="s13">
+  <div class="q-step">10 of 16</div>
+  <div class="q-label">Venue name</div>
+  <div class="q-hint">Leave blank if you're still searching.</div>
+  <input type="text" id="q_venue" placeholder="Type your answer here...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(14)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(12)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 14 -->
+<div class="screen" id="s14">
+  <div class="q-step">11 of 16</div>
+  <div class="q-label">Proposed dates</div>
+  <div class="q-hint">Include flexibility if you have it.</div>
+  <input type="text" id="q_dates" placeholder="Type your answer here...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(15)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(13)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 15 -->
+<div class="screen" id="s15">
+  <div class="q-step">12 of 16</div>
+  <div class="q-label">Single-day or multi-day experience?</div>
+  <select id="q_duration">
+    <option value="">Select an option</option>
+    <option>Single-day</option>
+    <option>Multi-day</option>
+    <option>Not sure yet</option>
+  </select>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(16)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(14)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 16: SECTION — WHAT YOU'RE BOOKING -->
+<div class="screen" id="s16">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">What are you looking to book?</div>
+  <div class="section-sub">Select everything that applies — or describe something custom below.</div>
+  <div class="options-grid" id="booking-options">
+    <div class="option-item" onclick="toggleOption(this, 'Masterclass')">
+      <div class="option-key">A</div><div class="option-label">Masterclass</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Instructor Development Workshop')">
+      <div class="option-key">B</div><div class="option-label">Instructor Development Workshop</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Leadership Training')">
+      <div class="option-key">C</div><div class="option-label">Leadership Training</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Keynote / Speaking')">
+      <div class="option-key">D</div><div class="option-label">Keynote / Speaking</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Retreat Experience')">
+      <div class="option-key">E</div><div class="option-label">Retreat Experience</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Brand Collaboration')">
+      <div class="option-key">F</div><div class="option-label">Brand Collaboration</div>
+    </div>
+    <div class="option-item" onclick="toggleOption(this, 'Custom Experience')">
+      <div class="option-key">G</div><div class="option-label">Custom Experience (describe below)</div>
+    </div>
+  </div>
+  <textarea id="q_custom" placeholder="If custom — describe what you have in mind..." style="margin-top:16px;"></textarea>
+  <div class="btn-row" style="margin-top:24px;">
+    <button class="btn-ok" onclick="goTo(17)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(15)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 17: SECTION — INVESTMENT -->
+<div class="screen" id="s17">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">Investment + budget.</div>
+  <div class="section-sub">Providing this helps me understand how to best support you and whether we're a fit.</div>
+  <button class="btn-primary" onclick="goTo(18)">Continue &rarr;</button>
+</div>
+
+<!-- SCREEN 18 -->
+<div class="screen" id="s18">
+  <div class="q-step">13 of 16</div>
+  <div class="q-label">What is your allocated budget?</div>
+  <div class="q-hint">A range is totally fine. This helps assess alignment — not eliminate you.</div>
+  <input type="text" id="q_budget" placeholder="Type your answer here...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(19)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(17)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 19 -->
+<div class="screen" id="s19">
+  <div class="q-step">14 of 16</div>
+  <div class="q-label">Is this a ticketed event?</div>
+  <div class="q-hint">If yes — share the projected ticket price or range.</div>
+  <input type="text" id="q_ticketed" placeholder="Yes / No — and price if applicable...">
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(20)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(18)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 20: SECTION — ALIGNMENT -->
+<div class="screen" id="s20">
+  <div class="section-label">Section 06</div>
+  <div class="section-title">Alignment + intention.</div>
+  <div class="section-sub">A few honest questions about why you're reaching out.</div>
+  <button class="btn-primary" onclick="goTo(21)">Continue &rarr;</button>
+</div>
+
+<!-- SCREEN 21 -->
+<div class="screen" id="s21">
+  <div class="q-step">15 of 16</div>
+  <div class="q-label">Why do you feel aligned to bring me into this experience?</div>
+  <textarea id="q_alignment" placeholder="Type your answer here..."></textarea>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(22)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(20)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 22 -->
+<div class="screen" id="s22">
+  <div class="q-step">16 of 16</div>
+  <div class="q-label">What outcome are you hoping your community walks away with?</div>
+  <textarea id="q_outcome" placeholder="Type your answer here..."></textarea>
+  <div class="btn-row">
+    <button class="btn-ok" onclick="goTo(23)">OK &rarr;</button>
+    <button class="btn-back" onclick="goTo(21)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 23: FINAL NOTES -->
+<div class="screen" id="s23">
+  <div class="section-label">Final notes</div>
+  <div class="section-title">Anything else I should know?</div>
+  <div class="section-sub">Questions, timeline for confirmation, or anything that didn't fit above.</div>
+  <textarea id="q_notes" placeholder="Type your answer here..."></textarea>
+  <div class="btn-row" style="margin-top:24px;">
+    <button class="btn-primary" onclick="submitForm()">Submit Inquiry &rarr;</button>
+    <button class="btn-back" onclick="goTo(22)">&larr; Back</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="result-screen" id="result">
+  <div class="result-tag">Inquiry received</div>
+  <div class="result-heading">Thank you for<br>reaching out.</div>
+  <div class="result-rule"></div>
+  <p style="font-size:15px; line-height:1.8; color:#333; max-width:500px; margin-bottom:8px;">
+    I review every submission personally and will follow up if we're aligned. In the meantime, here's a personalized note generated from your inquiry — this is what I'll be working from when I respond.
+  </p>
+
+  <div class="ai-box">
+    <div class="ai-box-label">Chip's AI-drafted response preview</div>
+    <div id="ai-response-text" class="ai-response">
+      <div class="ai-loading">Drafting your personalized response...</div>
+    </div>
+    <button class="copy-btn" id="copy-btn" onclick="copyResponse()" style="display:none;">Copy response</button>
+  </div>
+
+  <p style="font-size:13px; color:var(--gray); line-height:1.6; max-width:460px;">
+    This draft is generated from your answers and is meant as a starting point — Chip reviews and personalizes before sending.
+  </p>
+
+  <div class="watermark">chiphofa.com &mdash; inquiry form</div>
+</div>
+
+<script>
+  const TOTAL_SCREENS = 24;
+  let selectedOptions = [];
+  let currentScreen = 0;
+
+  function updateProgress() {
+    const pct = (currentScreen / (TOTAL_SCREENS - 1)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('s' + n);
+    if (target) {
+      target.classList.add('active');
+      currentScreen = n;
+      updateProgress();
+      window.scrollTo(0, 0);
+      const firstInput = target.querySelector('input, textarea, select');
+      if (firstInput) setTimeout(() => firstInput.focus(), 100);
+    }
+  }
+
+  function next(fieldId, nextScreen) {
+    const el = document.getElementById(fieldId);
+    const err = document.getElementById('e_' + fieldId);
+    if (!el.value.trim()) {
+      if (err) { err.style.display = 'block'; }
+      el.focus();
+      return;
+    }
+    if (err) err.style.display = 'none';
+    goTo(nextScreen);
+  }
+
+  function nextEmail(nextScreen) {
+    const el = document.getElementById('q_email');
+    const err = document.getElementById('e_q_email');
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if (!valid) { err.style.display = 'block'; el.focus(); return; }
+    err.style.display = 'none';
+    goTo(nextScreen);
+  }
+
+  function toggleOption(el, val) {
+    el.classList.toggle('selected');
+    if (el.classList.contains('selected')) {
+      selectedOptions.push(val);
+    } else {
+      selectedOptions = selectedOptions.filter(v => v !== val);
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      const active = document.querySelector('.screen.active');
+      if (!active) return;
+      const ok = active.querySelector('.btn-ok');
+      const cont = active.querySelector('.btn-primary');
+      if (ok) { e.preventDefault(); ok.click(); }
+      else if (cont) { e.preventDefault(); cont.click(); }
+    }
+  });
+
+  function gatherData() {
+    return {
+      studio: document.getElementById('q_studio').value,
+      name: document.getElementById('q_name').value,
+      email: document.getElementById('q_email').value,
+      social: document.getElementById('q_social').value,
+      eventname: document.getElementById('q_eventname').value,
+      description: document.getElementById('q_description').value,
+      audience: document.getElementById('q_audience').value,
+      attendees: document.getElementById('q_attendees').value,
+      location: document.getElementById('q_location').value,
+      venue: document.getElementById('q_venue').value,
+      dates: document.getElementById('q_dates').value,
+      duration: document.getElementById('q_duration').value,
+      booking_types: selectedOptions.join(', '),
+      custom: document.getElementById('q_custom').value,
+      budget: document.getElementById('q_budget').value,
+      ticketed: document.getElementById('q_ticketed').value,
+      alignment: document.getElementById('q_alignment').value,
+      outcome: document.getElementById('q_outcome').value,
+      notes: document.getElementById('q_notes').value,
+    };
+  }
+
+  async function submitForm() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('result').classList.add('active');
+    window.scrollTo(0, 0);
+    updateProgress();
+
+    const d = gatherData();
+
+    const prompt = `You are drafting a warm, direct, and personalized first response on behalf of Chip Hoffa — a fitness professional and workshop facilitator with 15+ years in the industry. He was a BODi (Beachbody) Master Trainer who certified thousands of instructors across the US, UK, and Canada. SoulCycle instructor. Equinox coach. On-camera talent. His workshop philosophy: instructors are replaceable, personalities are not. Studios are replaceable, communities are not.
+
+Someone just submitted a booking inquiry. Draft a response FROM Chip TO the person who submitted. Keep it under 200 words. Warm but direct. Acknowledge what they're building, note what stood out from their inquiry, and signal whether there's alignment worth exploring. Don't be corporate. Don't over-promise. Sound like someone who's been in the room and knows what real community feels like.
+
+Inquiry details:
+- Organization: ${d.studio}
+- Contact: ${d.name} (${d.email})
+- Event/Studio: ${d.eventname}
+- Description: ${d.description}
+- Audience: ${d.audience}
+- Attendees: ${d.attendees}
+- Location: ${d.location}
+- Dates: ${d.dates}
+- Duration: ${d.duration}
+- Booking type: ${d.booking_types}${d.custom ? ' — custom note: ' + d.custom : ''}
+- Budget: ${d.budget}
+- Ticketed: ${d.ticketed}
+- Why aligned: ${d.alignment}
+- Desired outcome: ${d.outcome}
+- Additional notes: ${d.notes}
+
+Write the response now. Start with "Hi [their first name]," — extract first name from "${d.name}".`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await res.json();
+      const text = data.content && data.content[0] ? data.content[0].text : null;
+      const el = document.getElementById('ai-response-text');
+      if (text) {
+        el.innerHTML = '';
+        el.textContent = text;
+        document.getElementById('copy-btn').style.display = 'inline-flex';
+      } else {
+        el.innerHTML = '<span style="color:#888;font-style:italic;">Could not generate response. Chip will follow up personally.</span>';
+      }
+    } catch(err) {
+      document.getElementById('ai-response-text').innerHTML = '<span style="color:#888;font-style:italic;">Response generation unavailable. Chip will follow up personally.</span>';
+    }
+  }
+
+  function copyResponse() {
+    const text = document.getElementById('ai-response-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy response', 2000);
+    });
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
